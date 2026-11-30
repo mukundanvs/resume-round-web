@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ResumeRound structure
+
+- Keep upload validation and all resume-service calls in the typed `src/lib/api.ts` client; keep the upload, demo sheet, result sheet, practice flow, and theme toggle as focused UI modules so privacy handling stays easy to audit.

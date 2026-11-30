@@ -1,29 +1,30 @@
-# Welcome to your Lovable project
+# ResumeRound
 
-This project was built with [Lovable](https://lovable.dev).
+ResumeRound gives students interview questions based on their resume. Personal names, email
+addresses, phone numbers, and links are redacted before the practice session is shown.
 
-## Build with Lovable
+## Run locally
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies and start the development server:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+## Resume service
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+The browser sends PDFs to the configured resume service. Set `VITE_API_URL` to change its base
+URL; the default is `http://127.0.0.1:8000`. The app sends `POST /questions` as multipart form
+data with a required `file` and an optional `name`.
+
+Use the sample-resume link on the page to try the full practice flow without the service. A failed
+service request is shown as an error; it never switches to sample data automatically.
+
+The frontend does not save resume files or use accounts, analytics, or a database.
+
+## Tests
+
+```sh
+bun run test
+```
