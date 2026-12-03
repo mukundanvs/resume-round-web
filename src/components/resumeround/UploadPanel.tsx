@@ -74,9 +74,13 @@ export function UploadPanel({ onQuestions }: UploadPanelProps) {
     onQuestions(SAMPLE_RESUME);
   }
 
+  function removeFile() {
+    setFile(null);
+    setError("");
+  }
+
   return (
     <section className="rr-upload-copy" aria-labelledby="upload-title">
-      <p className="rr-eyebrow">A private interview practice room</p>
       <h1 className="rr-headline" id="upload-title">
         Practise the interview your resume invites.
       </h1>
@@ -103,6 +107,16 @@ export function UploadPanel({ onQuestions }: UploadPanelProps) {
             <div className="rr-upload-file">
               <FileText size={17} aria-hidden="true" />
               <span>{file.name}</span>
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                className="rr-remove-file"
+                disabled={loading}
+                onClick={removeFile}
+              >
+                Remove
+              </Button>
             </div>
           ) : (
             <p className="rr-drop-hint">or drop it here. Up to 2 MB, 5 pages.</p>
@@ -145,7 +159,7 @@ export function UploadPanel({ onQuestions }: UploadPanelProps) {
             type="submit"
             variant="default"
             className="rr-button rr-button-primary rr-upload-submit"
-            disabled={loading}
+            disabled={!file || loading}
           >
             {loading ? "Reading your resume…" : "Build my practice"}
           </Button>

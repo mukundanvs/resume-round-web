@@ -2,10 +2,6 @@ export function DemoSheet({ animate }: { animate: boolean }) {
   return (
     <div className="rr-demo-stage" aria-hidden="true">
       <article className="rr-paper rr-demo-paper" data-animate={animate}>
-        <div className="rr-paper-kicker">
-          <span>Resume</span>
-          <span>01 / 01</span>
-        </div>
         <h2 className="rr-demo-name">
           <span className="rr-demo-redacted-value">
             <span className="rr-demo-private-text">Arun K. Nair</span>

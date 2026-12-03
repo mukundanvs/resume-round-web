@@ -70,7 +70,7 @@ export async function requestQuestions(
 ): Promise<ResumeQuestionsResponse> {
   const formData = new FormData();
   formData.append("file", file);
-  if (name?.trim()) formData.append("name", name);
+  formData.append("name", name?.trim() ?? "");
 
   let response: Response;
   try {
@@ -79,7 +79,7 @@ export async function requestQuestions(
       body: formData,
     });
   } catch {
-    throw new Error("Couldn't reach the resume service. Check your connection and try again.");
+    throw new Error("Could not reach the server. Check that the API is running.");
   }
 
   if (!response.ok) {
