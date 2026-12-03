@@ -195,12 +195,12 @@
   width: 12px;
   height: 2px;
   border-radius: 2px;
-  background: oklch(0.99 0 0);
+  background: var(--mark-bar, oklch(0.99 0 0));
 }
 
 .rr-mark span:nth-child(2) {
   width: 8px;
-  background: var(--primary);
+  background: var(--mark-accent, oklch(0.72 0.15 276));
 }
 
 .rr-mark span:nth-child(3) {
@@ -691,8 +691,8 @@
   font-weight: 700;
 }
 
-.rr-question-group + .rr-question-group {
-  margin-top: 21px;
+.rr-question-group+.rr-question-group {
+  margin-top: 30px;
 }
 
 .rr-question-group-title {
@@ -764,7 +764,31 @@
   font-size: 0.76rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
-  scrollbar-color: var(--paper-muted) var(--paper);
+}
+
+.rr-result-paper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rr-result-paper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rr-result-paper::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--desk-line);
+}
+
+.rr-result-paper::-webkit-scrollbar-thumb:hover {
+  background: var(--paper-muted);
+}
+
+/* Firefox does not support the rules above, so give it the standard version. */
+@supports not selector(::-webkit-scrollbar) {
+  .rr-result-paper {
+    scrollbar-width: thin;
+    scrollbar-color: var(--paper-muted) var(--paper);
+  }
 }
 
 .rr-paper-line {
@@ -831,6 +855,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -847,6 +872,7 @@
 }
 
 @media (max-width: 900px) {
+
   .rr-upload-layout,
   .rr-result-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -934,5 +960,20 @@
 
   .rr-result-paper {
     max-height: 52vh;
+  }
+}
+
+/* Logo mark in dark theme: a light square with dark bars, so it reads as a logo. */
+:root[data-theme="dark"] {
+  --mark-background: oklch(0.94 0.005 260);
+  --mark-bar: oklch(0.18 0.006 260);
+  --mark-accent: oklch(0.47 0.25 270);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --mark-background: oklch(0.94 0.005 260);
+    --mark-bar: oklch(0.18 0.006 260);
+    --mark-accent: oklch(0.47 0.25 270);
   }
 }
