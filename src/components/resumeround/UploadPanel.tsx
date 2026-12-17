@@ -174,6 +174,13 @@ export function UploadPanel({ onQuestions }: UploadPanelProps) {
           </Button>
         </div>
 
+        {loading ? (
+          <p className="rr-upload-note" role="status">
+            The server sleeps when nobody is using it, so the first request can take up to a minute.
+            Later ones are quick.
+          </p>
+        ) : null}
+
         {error ? (
           <p className="rr-error" role="alert">
             {error}
