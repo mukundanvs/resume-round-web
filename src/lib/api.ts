@@ -48,7 +48,13 @@ export const SAMPLE_RESUME: ResumeQuestionsResponse = {
   ],
 };
 
-const apiBaseUrl = import.meta.env["VITE_API_URL"] || "http://127.0.0.1:8000";
+// While developing, talk to the API on this computer. The published site talks to the
+// hosted API. Set VITE_API_URL to override either.
+const PRODUCTION_API_URL = "https://resume-round-api.onrender.com";
+
+const apiBaseUrl =
+  import.meta.env["VITE_API_URL"] ||
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : PRODUCTION_API_URL);
 
 export function validateResumeFile(file: File): string | null {
   if (file.size > MAX_RESUME_BYTES) {
