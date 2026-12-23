@@ -1,30 +1,43 @@
-# ResumeRound
+# ResumeRound web
 
-ResumeRound gives students interview questions based on their resume. Personal names, email
-addresses, phone numbers, and links are redacted before the practice session is shown.
+The frontend for [ResumeRound](https://github.com/mukundanvs/resume-round): upload a resume, see
+what is removed from it, and practise an interview built from your own projects and skills.
 
-## Run locally
+**Live:** https://resume-powered-interview-coach.lovable.app
 
-Install dependencies and start the development server:
+![Landing page](docs/landing.png)
+![Practice room](docs/practice.png)
 
-```sh
-bun install
-bun run dev
+## What it does
+
+- Uploads a PDF (2 MB limit) with an optional name field, and calls the API.
+- Shows the redacted resume as a paper sheet, with removed details as black bars.
+- Practice room: one question at a time, an answer timer, and a reveal for what a good answer covers.
+- Light and dark themes (the paper stays paper in both), keyboard accessible, responsive.
+- Demo mode: "Use the sample resume" works without the API.
+
+## Built with
+
+React, TypeScript, TanStack Start, Tailwind CSS, Vite and Vitest. The first version was generated
+with Lovable from a written design brief, then reviewed and edited by hand.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+npm test
+npm run build
 ```
 
-## Resume service
+In development the app calls the API at `http://127.0.0.1:8000`, so run the backend locally
+(see the backend README). The published build calls `https://resume-round-api.onrender.com`.
+Set `VITE_API_URL` to override either.
 
-The browser sends PDFs to the configured resume service. Set `VITE_API_URL` to change its base
-URL; the default is `http://127.0.0.1:8000`. The app sends `POST /questions` as multipart form
-data with a required `file` and an optional `name`.
+## Notes
 
-Use the sample-resume link on the page to try the full practice flow without the service. A failed
-service request is shown as an error; it never switches to sample data automatically.
+The hosted API sleeps when idle, so the first upload can take up to a minute. The upload screen says so.
 
-The frontend does not save resume files or use accounts, analytics, or a database.
+## Licence
 
-## Tests
-
-```sh
-bun run test
-```
+MIT
