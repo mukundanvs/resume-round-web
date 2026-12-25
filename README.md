@@ -1,43 +1,132 @@
-# ResumeRound web
+<div align="center">
 
-The frontend for [ResumeRound](https://github.com/mukundanvs/resume-round): upload a resume, see
-what is removed from it, and practise an interview built from your own projects and skills.
+# 🎯 ResumeRound · Web
 
-**Live:** https://resume-powered-interview-coach.lovable.app
+### From résumé to interview practice — with privacy built in.
 
-![Landing page](docs/landing.png)
-![Practice room](docs/practice.png)
+**Upload a résumé. Review what gets redacted. Practise questions grounded in your own experience.**
 
-## What it does
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TanStack](https://img.shields.io/badge/TanStack-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)](https://tanstack.com/)
+[![Tailwind_CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 
-- Uploads a PDF (2 MB limit) with an optional name field, and calls the API.
-- Shows the redacted resume as a paper sheet, with removed details as black bars.
-- Practice room: one question at a time, an answer timer, and a reveal for what a good answer covers.
-- Light and dark themes (the paper stays paper in both), keyboard accessible, responsive.
-- Demo mode: "Use the sample resume" works without the API.
+**[🚀 Live Demo](https://resume-powered-interview-coach.lovable.app)** · **[⚙️ Backend Repository](https://github.com/mukundanvs/resume-round)** · **[🛠️ Get Started](#-getting-started)**
 
-## Built with
+</div>
 
-React, TypeScript, TanStack Start, Tailwind CSS, Vite and Vitest. The first version was generated
-with Lovable from a written design brief, then reviewed and edited by hand.
+---
 
-## Run it
+## ✨ Overview
+
+**ResumeRound Web** is the interactive frontend of [ResumeRound](https://github.com/mukundanvs/resume-round), a résumé-powered interview practice project. It pairs a readable, paper-like résumé preview with an interview practice room — helping users see which personal details were removed before working through questions based on their skills and projects.
+
+<div align="center">
+
+### 📸 Application Preview
+
+<img src="docs/landing.png" alt="ResumeRound landing and upload screen" width="90%" />
+
+*Upload your résumé or explore the experience with the sample résumé.*
+
+<img src="docs/practise.png" alt="ResumeRound interview practice room" width="90%" />
+
+*Practise one question at a time while reviewing your redacted résumé.*
+
+</div>
+
+## 🌟 Features
+
+| Feature | What it does |
+| :--- | :--- |
+| 📄 **PDF upload** | Accepts a résumé PDF (up to 2 MB) and an optional name. |
+| 🔒 **Redaction preview** | Displays removed personal details as black bars on a paper-style sheet. |
+| 🎤 **Interview practice** | Presents one question at a time, with an answer timer. |
+| 💡 **Answer guidance** | Reveals what a strong answer should cover. |
+| 🧪 **Sample résumé** | Explore the experience without connecting to the backend. |
+| 🌓 **Accessible interface** | Responsive design, keyboard access, and light/dark themes. |
+
+## 🔄 How It Works
+
+```mermaid
+flowchart LR
+    A["📄 Upload résumé"] --> B["⚙️ ResumeRound API"]
+    B --> C["🔒 Redacted text + skills"]
+    C --> D["🎯 Interview questions"]
+    D --> E["💬 Practice room"]
+```
+
+**Privacy first:** the backend processes résumé content in memory and returns redacted text for inspection. Redaction is best-effort, so review the displayed text before relying on it to hide every personal detail.
+
+## 🧰 Tech Stack
+
+| Layer | Tools |
+| :--- | :--- |
+| **Interface** | React 19, TypeScript |
+| **Routing / application** | TanStack Router, TanStack Start |
+| **Styling** | Tailwind CSS |
+| **Build tooling** | Vite |
+| **Testing** | Vitest, Testing Library |
+| **Backend integration** | ResumeRound FastAPI service |
+
+## 🚀 Getting Started
+
+**Prerequisites:** Node.js and npm; run the [backend](https://github.com/mukundanvs/resume-round) separately for live uploads.
 
 ```bash
+git clone https://github.com/mukundanvs/resume-round-web.git
+cd resume-round-web
 npm install
 npm run dev
+```
+
+For checks and production builds:
+
+```bash
 npm test
+npm run lint
 npm run build
 ```
 
-In development the app calls the API at `http://127.0.0.1:8000`, so run the backend locally
-(see the backend README). The published build calls `https://resume-round-api.onrender.com`.
-Set `VITE_API_URL` to override either.
+### 🔌 API Configuration
 
-## Notes
+The frontend uses `http://127.0.0.1:8000` for local development and `https://resume-round-api.onrender.com` in the published build. Override the endpoint with:
 
-The hosted API sleeps when idle, so the first upload can take up to a minute. The upload screen says so.
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
 
-## Licence
+> **Deployment note:** The free hosted API may sleep while idle, so the first live upload can take up to a minute. The **sample résumé** flow does not require the API.
 
-MIT
+## 📁 Project Structure
+
+```text
+src/
+├── components/     # Upload, résumé preview, and practice UI
+├── hooks/          # Reusable React hooks
+├── lib/            # API and application helpers
+├── routes/         # TanStack file-based routes
+└── styles.css      # Application styling
+docs/               # Screenshots used in this README
+public/             # Static assets
+```
+
+## 🔗 Part of the ResumeRound Project
+
+| Component | Repository |
+| :--- | :--- |
+| 🖥️ Frontend | **You are here** |
+| ⚙️ Backend / API | [mukundanvs/resume-round](https://github.com/mukundanvs/resume-round) |
+
+## 📜 License
+
+MIT.
+
+---
+
+<div align="center">
+
+Built by [**Mukundan V S**](https://github.com/mukundanvs) · **[Try ResumeRound →](https://resume-powered-interview-coach.lovable.app)**
+
+</div>
